@@ -1,0 +1,225 @@
+@font-face{font-family:Cabinet;src:url(../assets/fonts/cabinet-variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:General;src:url(../assets/fonts/general-variable.woff2) format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:Caveat;src:url(../assets/fonts/caveat-latin.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root {
+  color-scheme:dark;
+  --night:#0c0b1b;
+  --line:#ffffff21;
+  --muted:#c5c3d9;
+  --gold:#ffda77;
+  --lilac:#c7afff;
+  --display:Cabinet,General,sans-serif;
+  scroll-padding-top:28px;
+  scrollbar-color:#726699 var(--night);
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,ol,ul { margin:0 }
+body { background:var(--night); color:#fbfaff; font:450 1rem/1.55 General,sans-serif; -webkit-font-smoothing:antialiased }
+[hidden] { display:none!important }
+ol,ul { list-style:none; padding:0 }
+a,button { color:inherit; text-decoration:none; transition:color .2s,background-color .2s,border-color .2s }
+input,button { font:inherit }
+button { cursor:pointer }
+a:focus-visible,button:focus-visible,.search:focus-within { outline:3px solid var(--gold); outline-offset:5px }
+::selection { color:var(--night); background:var(--gold) }
+svg { width:1.12em; height:1.12em; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8; flex:none; vertical-align:middle }
+.symbols,.skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden }
+.skip:focus { position:absolute; z-index:4; padding:12px; background:var(--night) }
+.wrap { width:min(86%,1190px); margin-inline:auto }
+header,nav,.brand,.gallery,footer,.actions,.button,.replay,.section-head,.section-head a,.rank,.group h3,.group a,.search,.links,.recap a,.source,.sponsors a {
+  display:flex; align-items:center; gap:10px;
+}
+header,footer { justify-content:space-between; min-height:84px; position:relative; z-index:1 }
+header { border-bottom:1px solid var(--line) }
+.brand { font:850 1.54rem var(--display); letter-spacing:-.035em }
+.brand svg { width:41px; height:41px }
+nav,footer { font-size:.93rem; font-weight:550 }
+nav { gap:clamp(20px,2.5vw,42px); color:#e1deef }
+.gallery,.mentions button { font-weight:550; font-size:.92rem; padding:11px 21px; border-radius:50px; background:none; border:1px solid #ffffff50 }
+.gallery svg { color:var(--lilac) }
+.gallery:hover,.mentions button:hover { background:#282342; border-color:var(--lilac) }
+nav a:hover,footer a:hover,.replay:hover { color:var(--gold) }
+
+/* The orbit extends under the masthead and disappears into the lower sky. */
+.hero { position:relative; isolation:isolate; overflow:clip; margin-top:-85px; padding-top:85px;
+  background:radial-gradient(ellipse 43% 73% at 76% 54%,#63379a80,transparent 87%),
+             radial-gradient(ellipse 72% 77% at 77% 38%,#24204f,transparent 90%) }
+.hero::before,.spotlights a::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:url(art/stars.svg) repeat center/690px auto;
+  mask-image:linear-gradient(90deg,#0002 10%,#0003 33%,#000 66%);
+}
+.stage { display:grid; grid-template-columns:55% 45%; align-items:center; min-height:clamp(470px,40vw,592px); padding:58px 0 64px }
+.intro { position:relative; z-index:1 }
+h1,h2,h3 { font-family:var(--display); letter-spacing:-.035em; line-height:1.05; font-weight:800 }
+h1 { font-size:clamp(3.3rem,7vw,6rem); line-height:.99; font-weight:850 }
+h1 span { color:var(--gold) }
+h1 em { display:inline-block; position:relative; margin-left:.12em; transform:rotate(-8deg) translateY(-.22em); color:var(--lilac); font:600 .44em/1 Caveat,cursive; letter-spacing:0; white-space:nowrap }
+h1 em svg { position:absolute; top:99%; left:0; width:100%; height:auto; stroke-width:3.5 }
+.intro p { max-width:46ch; color:var(--muted); margin:26px 0 32px; font-size:clamp(1rem,1.25vw,1.14rem); text-wrap:pretty }
+.actions { gap:29px; font-size:1rem; font-weight:600 }
+.button { border-radius:40px; gap:18px; padding:15px 25px; background:var(--gold); color:#21182a }
+.button:hover { background:#ffe8a7 }
+.button svg { stroke-width:2.3 }
+.replay svg { width:35px; height:35px; padding:8px; border:1px solid #bdb7d0; border-radius:50% }
+.sky { position:relative; height:100%; display:grid; place-items:center; pointer-events:none }
+.sky img,.orbits { position:absolute; width:93%; height:auto; max-width:480px }
+.orbits { width:105%; max-width:none; overflow:visible; color:#c3a7ff46; stroke-width:1 }
+.sky img { transform:rotate(-2deg) }
+@media (prefers-reduced-motion:no-preference) {
+  .sky img { animation:arrive 900ms cubic-bezier(.16,1,.3,1) both }
+  .orbits { animation:sweep 1.4s cubic-bezier(.16,1,.3,1) both }
+  @keyframes arrive { from { transform:translate(5%,7%) rotate(10deg) scale(.85) } }
+  @keyframes sweep { from { transform:rotate(-12deg); opacity:.14 } }
+  .spotlights a:hover .invention { transform:translateY(-5px) rotate(4deg) }
+}
+h2 { font-size:clamp(2.1rem,3.3vw,3.1rem) }
+.section-head { justify-content:space-between; margin-bottom:27px; flex-wrap:wrap; gap:16px }
+.section-head a,.recap a,.source { color:var(--lilac); font-weight:550; font-size:.96rem }
+.section-head a:hover,.recap a:hover,.source:hover { color:white }
+.podium { padding-top:17px }
+.spotlights,.tiers,.mentions ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px }
+.spotlights li { --tint:#463025; --accent:#ffd781 }
+.spotlights li:nth-child(2) { --tint:#372365; --accent:#cfafff }
+.spotlights li:nth-child(3) { --tint:#202e61; --accent:#a5c6ff }
+.spotlights a { height:100%; display:block; padding:clamp(19px,2vw,30px); position:relative; border-radius:16px; border:1px solid color-mix(in srgb,var(--accent) 26%,transparent); overflow:hidden;
+  background:radial-gradient(ellipse 105% 93% at 93% 5%,var(--tint),transparent),#181629 }
+.spotlights a:hover { border-color:var(--accent) }
+.spotlights a::before { opacity:.55; mask-image:linear-gradient(transparent,#000 15%,transparent 70%) }
+.rank { color:var(--gold); font-weight:600; font-size:.95rem; gap:7px }
+.rank svg { width:24px; height:24px }
+.invention { position:absolute; width:45%; aspect-ratio:1; top:3%; right:4%; background:url(art/finalists.webp) no-repeat 0 50%/300% auto; transition:transform .4s ease-out }
+.spotlights li:nth-child(2) .invention { background-position:50% }
+.spotlights li:nth-child(3) .invention { background-position:100%; right:0 }
+.spotlights h3 { margin-top:clamp(67px,6.9vw,96px); font-size:clamp(1.7rem,2.65vw,2.4rem); position:relative }
+.spotlights h3 svg { width:.57em; color:var(--accent); margin-left:3px; vertical-align:-.13em }
+.spotlights p,.recap p,.guide { color:var(--muted); line-height:1.6; text-wrap:pretty }
+.spotlights p { margin-top:12px; font-size:.96rem }
+.results { padding:86px 0 72px }
+.results .section-head { margin-bottom:12px }
+.search { width:min(340px,100%); color:#b6b2cd; background:#171628; border:1px solid #494362; padding:0 17px; height:48px; border-radius:40px }
+input { background:none; color:white; outline:none; border:none; min-width:0; flex:1; caret-color:var(--gold) }
+input::placeholder { color:var(--muted) }
+.status:not(:empty) { margin-top:25px; color:var(--gold) }
+.tiers { gap:38px }
+.group { margin-top:38px; min-width:0 }
+.group h3 { color:var(--lilac); font-size:1.85rem; margin-bottom:14px }
+.group h3 svg { width:29px }
+.gold h3 { color:var(--gold) }
+.silver h3 { color:#e0e6ff }
+.bronze h3 { color:#ffb38a }
+.group li { border-bottom:1px solid var(--line) }
+.group a { min-height:54px; height:100%; justify-content:space-between; padding:12px 0; line-height:1.35; overflow-wrap:anywhere }
+.group a svg { color:#aaa6c3; width:16px }
+.group a:hover,.group a:hover svg { color:var(--gold) }
+.mentions { margin-top:60px }
+.mentions ul { gap:0 38px }
+.mentions button,.source { margin:34px auto 0; width:fit-content }
+.mentions button { display:block }
+.recap { border-block:1px solid var(--line); background:#17152c }
+.recap-grid { display:grid; grid-template-columns:1fr 1fr; gap:9%; padding-block:64px }
+.recap h2,.sponsors h2 { font-size:clamp(1.9rem,2.8vw,2.5rem) }
+.recap p { margin:18px 0 }
+.links { flex-wrap:wrap; gap:16px 28px }
+.sponsors { padding-block:68px; text-align:center }
+.sponsors ul { margin-top:28px; display:grid; grid-template-columns:repeat(6,1fr); gap:2%; padding:17px 24px; background:white; color:var(--night); border-radius:14px }
+.sponsors a { justify-content:center; gap:6px; font:800 1.24rem var(--display); height:82px; border-radius:8px }
+.sponsors a:hover { background:#f0ecff }
+.sponsors img { max-width:90%; max-height:78px; object-fit:contain }
+#fulminare-partner-title img { width:32px }
+#tin-computer-sponsor-title img { width:92px; max-height:86px }
+footer { border-top:1px solid var(--line); gap:30px; flex-wrap:wrap; padding-block:30px }
+footer .brand { margin-right:auto }
+footer a:last-child svg { transform:rotate(180deg) }
+@media(max-width:1060px) {
+  .wrap { width:91% }
+  nav,footer,.gallery { font-size:.86rem }
+  .gallery { padding:10px 15px }
+  .brand { font-size:1.3rem; gap:7px }
+  .actions { gap:19px; font-size:.93rem }
+  .button { padding:14px 19px; gap:10px }
+  .sponsors ul { grid-template-columns:repeat(3,1fr); gap:10px }
+  .sponsors img { max-width:150px }
+  .spotlights,.tiers { gap:14px }
+  .group a { font-size:.93rem }
+  .invention { width:44% }
+}
+@media(max-width:850px) {
+  header { flex-wrap:wrap; padding:15px 0 0; gap:12px }
+  nav { order:3; width:100%; justify-content:space-between; gap:6px }
+  nav a { padding-block:8px 14px }
+  .stage { min-height:0; padding-block:46px }
+  .intro p { font-size:.97rem }
+  .actions { gap:14px; font-size:.85rem }
+  .button { padding:13px 15px }
+  .replay { gap:7px }
+  .spotlights,.tiers { grid-template-columns:1fr }
+  .spotlights a { padding:23px 35% 23px 23px }
+  .spotlights h3 { margin-top:14px }
+  .spotlights p { margin-top:7px }
+  .invention,.spotlights li:nth-child(3) .invention { width:30%; max-width:180px; top:50%; translate:0 -50%; right:3% }
+  .mentions ul { grid-template-columns:1fr 1fr; gap:0 25px }
+  .tiers { gap:0 }
+  .tiers ul { display:grid; grid-template-columns:1fr 1fr; gap:0 25px }
+  .tiers .group,.mentions { margin-top:36px }
+  .results { padding-block:58px }
+  .recap-grid { gap:36px; grid-template-columns:1fr; padding-block:42px }
+  footer { gap:15px }
+}
+@media(max-width:680px) {
+  .wrap { width:89% }
+  header { row-gap:5px }
+  nav { font-size:clamp(.74rem,3.35vw,.92rem) }
+  .brand { font-size:1.16rem; gap:5px }
+  .brand svg { width:32px; height:35px }
+  .gallery { font-size:.76rem; padding:8px 12px; gap:6px }
+  .stage { display:flex; flex-direction:column; padding:32px 0 8px }
+  .hero { background:radial-gradient(ellipse 80% 45% at 53% 70%,#44286c,transparent) }
+  .hero::before { mask-image:linear-gradient(#0001 30%,#000 75%) }
+  .intro { text-align:center; width:100% }
+  h1 { font-size:clamp(2.5rem,12.9vw,4.45rem); line-height:1.03 }
+  h1 em { font-size:.52em }
+  .intro p { width:min(100%,41ch); margin:19px auto 22px; line-height:1.55; font-size:.94rem }
+  .actions { justify-content:center; gap:18px }
+  .replay svg { width:28px; height:28px; padding:6px }
+  .sky { height:min(72vw,326px); width:100%; margin-top:19px }
+  .sky img { width:min(69vw,306px) }
+  .orbits { width:min(92vw,400px) }
+  h2 { font-size:clamp(1.65rem,7.3vw,2.25rem) }
+  .section-head { gap:10px; margin-bottom:18px }
+  .section-head a { font-size:.81rem; gap:5px }
+  .spotlights a { padding:20px }
+  .spotlights h3 { font-size:1.8rem; margin-top:27px }
+  .spotlights p { margin-top:18px; font-size:.92rem; position:relative }
+  .rank { font-size:.88rem }
+  .invention,.spotlights li:nth-child(3) .invention { top:5px; right:3%; width:34%; max-width:115px; translate:0 }
+  .search { width:100%; margin-top:9px }
+  .guide { font-size:.9rem }
+  .tiers ul,.mentions ul { display:block }
+  .group a { min-height:48px }
+  .group h3 { font-size:1.6rem }
+  .sponsors { padding-block:40px }
+  .sponsors ul { grid-template-columns:1fr 1fr; padding:14px }
+  .sponsors img { max-width:100%; max-height:64px }
+  .sponsors a { height:68px; font-size:1rem }
+  footer { gap:16px; justify-content:center; font-size:.81rem }
+  footer .brand { width:100%; justify-content:center }
+}
+@media(max-width:380px) {
+  .brand { font-size:1.05rem }
+  .actions { font-size:.78rem; gap:11px }
+  .button { padding:12px; gap:6px }
+  .section-head a { font-size:.74rem }
+  nav { font-size:.7rem }
+  .gallery { padding-inline:9px; font-size:.7rem }
+  .sponsors a { font-size:.89rem }
+}
+@media (max-width:355px) {
+  .wrap { width:92% }
+  .brand { gap:2px; font-size:1rem }
+  .brand svg { width:26px }
+  .gallery { gap:4px; padding-inline:8px }
+  .actions { font-size:.74rem; gap:9px }
+  .replay svg { width:22px; height:22px; padding:5px }
+  .section-head a { font-size:.7rem }
+}
